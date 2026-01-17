@@ -27,4 +27,10 @@ public class UserService {
     public UserProfile saveUser(UserProfile user) {
         return userRepository.save(user);
     }
+
+    public String deleteUser(String email){
+        UserProfile user = userRepository.findByEmail(email).orElseThrow(() ->  new RuntimeException("User not Found"));
+        userRepository.deleteById(user.getId());
+        return user.getName();
+    }
 }

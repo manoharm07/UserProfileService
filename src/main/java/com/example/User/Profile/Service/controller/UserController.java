@@ -30,4 +30,11 @@ public class UserController {
         UserProfile saverUser =  userService.saveUser(user);
         return ResponseEntity.ok(saverUser);
     }
+
+    @DeleteMapping("/removeuser/{email}")
+    public ResponseEntity<?> deleteUser(@PathVariable("email") String email){
+        String deleteUser = userService.deleteUser(email);
+        System.out.println("User with name "+deleteUser+" has been removed successfully");
+        return ResponseEntity.ok("User with name "+deleteUser+" has been removed successfully");
+    }
 }
